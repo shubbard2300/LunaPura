@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luna Pura - Organic Moon Water | Collected Under Mt Hood Skies</title>
+    <link rel="icon" href="🌙" />
+
+    <meta
+      name="description"
+      content="Organic moon water hand-collected from pristine Oregon rivers under the full moon at Mt Hood. Available at Erewhon and premium natural retailers."
+    />
+
+    <!-- Elegant Natural Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: #fdfcfa;
+        color: #3d4832;
+        overflow-x: hidden;
+        line-height: 1.7;
+      }
+
+      h1, h2, h3, h4 {
+        font-family: "Cormorant", serif;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        color: #2c3828;
+      }
+
+      /* Organic Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes gentleFloat {
+        0%, 100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+
+      @keyframes shimmerWater {
+        0%, 100% {
+          opacity: 0.3;
+        }
+        50% {
+          opacity: 0.6;
+        }
+      }
+
+      @keyframes twinkle {
+        0%, 100% {
+          opacity: 0.3;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.2);
+        }
+      }
+
+      /* Navigation */
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: rgba(253, 252, 250, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 1.5rem 0;
+        z-index: 1000;
+        border-bottom: 1px solid rgba(139, 147, 116, 0.15);
+        transition: all 0.3s ease;
+      }
+
+      .nav-container {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-family: "Cormorant", serif;
+        font-size: 1.6rem;
+        font-weight: 500;
+        color: #5a6b47;
+        letter-spacing: 0.05em;
+        transition: color 0.3s ease;
+      }
+
+      .logo:hover {
+        color: #7a8f5f;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: #6b7759;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: color 0.3s ease;
+        position: relative;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: #8b9374;
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: #5a6b47;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      /* Main content */
+      .main-content {
+        margin-top: 90px;
+      }
+
+      .container {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      /* Hero Section - Mt Hood Night Photo */
+      .hero {
+        min-height: 95vh;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        background: #0a0f19;
+      }
+
+      /* Background image with overlay */
+      .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+          linear-gradient(
+            135deg,
+            rgba(10, 15, 25, 0.35) 0%,
+            rgba(15, 20, 30, 0.25) 50%,
+            rgba(10, 15, 25, 0.4) 100%
+          ),
+          url('img/mt-hood-night.png') center center / cover no-repeat;
+        background-attachment: fixed;
+        z-index: 1;
+      }
+
+      /* Subtle vignette effect */
+      .hero-overlay::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(
+          ellipse at center,
+          transparent 30%,
+          rgba(0, 0, 0, 0.3) 100%
+        );
+      }
+
+      /* Hero Content */
+      .hero-content-wrapper {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+      }
+
+      .hero-content {
+        max-width: 650px;
+        animation: fadeInUp 1s ease;
+      }
+
+      .hero-badge {
+        display: inline-block;
+        padding: 0.5rem 1.5rem;
+        background: rgba(218, 225, 203, 0.2);
+        border: 1px solid rgba(218, 225, 203, 0.3);
+        backdrop-filter: blur(10px);
+        color: #dae1cb;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        margin-bottom: 2rem;
+      }
+
+      .hero-title {
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+        font-weight: 300;
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+        color: #fefaf3;
+        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .hero-title strong {
+        font-weight: 600;
+        color: #dae1cb;
+      }
+
+      .hero-subtitle {
+        font-size: 1.1rem;
+        color: #c8d4b5;
+        line-height: 1.8;
+        margin-bottom: 3rem;
+        font-weight: 300;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .hero-cta {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary {
+        padding: 1.1rem 2.8rem;
+        background: linear-gradient(135deg, #7a8f5f 0%, #6b7e52 100%);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-family: "Inter", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.4s ease;
+        text-decoration: none;
+        display: inline-block;
+        box-shadow: 0 4px 20px rgba(122, 143, 95, 0.4);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 30px rgba(122, 143, 95, 0.5);
+        background: linear-gradient(135deg, #8b9f6f 0%, #7a8f5f 100%);
+      }
+
+      .btn-secondary {
+        padding: 1.1rem 2.8rem;
+        background: rgba(255, 255, 255, 0.05);
+        color: #dae1cb;
+        border: 2px solid rgba(218, 225, 203, 0.3);
+        backdrop-filter: blur(10px);
+        border-radius: 50px;
+        font-family: "Inter", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.4s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-secondary:hover {
+        border-color: rgba(218, 225, 203, 0.6);
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-3px);
+      }
+
+      /* Story Section */
+      .story-section {
+        padding: 8rem 0;
+        background: linear-gradient(180deg, #fdfcfa 0%, #f5f3f0 100%);
+      }
+
+      .story-content {
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .section-badge {
+        display: inline-block;
+        padding: 0.5rem 1.5rem;
+        background: linear-gradient(135deg, #dae1cb 0%, #c8d4b5 100%);
+        color: #5a6b47;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        margin-bottom: 2rem;
+      }
+
+      .section-title {
+        font-size: clamp(2.5rem, 4vw, 3.5rem);
+        font-weight: 300;
+        line-height: 1.3;
+        margin-bottom: 2rem;
+        color: #2c3828;
+      }
+
+      .section-description {
+        font-size: 1.15rem;
+        color: #6b7759;
+        line-height: 1.9;
+        font-weight: 300;
+      }
+
+      /* Retailers Section */
+      .retailers {
+        padding: 4rem 0;
+        background: linear-gradient(135deg, #f5f3f0 0%, #ebe8e3 100%);
+        border-top: 1px solid rgba(139, 147, 116, 0.15);
+        border-bottom: 1px solid rgba(139, 147, 116, 0.15);
+      }
+
+      .retailers-text {
+        text-align: center;
+        color: #8b9374;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        margin-bottom: 2.5rem;
+      }
+
+      .retailers-logos {
+        display: flex;
+        justify-content: center;
+        gap: 4rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .retailer-logo {
+        font-family: "Cormorant", serif;
+        font-size: 1.4rem;
+        color: #5a6b47;
+        font-weight: 500;
+        opacity: 0.7;
+        transition: all 0.3s ease;
+        letter-spacing: 0.05em;
+      }
+
+      .retailer-logo:hover {
+        opacity: 1;
+        color: #7a8f5f;
+      }
+
+      /* Benefits Section */
+      .benefits-section {
+        padding: 8rem 0;
+        background: #fdfcfa;
+      }
+
+      .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 3rem;
+        margin-top: 4rem;
+      }
+
+      .benefit-card {
+        text-align: center;
+        padding: 3rem 2rem;
+        background: linear-gradient(135deg, #f5f3f0 0%, #ebe8e3 100%);
+        border-radius: 20px;
+        transition: all 0.4s ease;
+      }
+
+      .benefit-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(122, 143, 95, 0.15);
+      }
+
+      .benefit-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #dae1cb 0%, #c8d4b5 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin: 0 auto 1.5rem;
+        box-shadow: 0 8px 20px rgba(122, 143, 95, 0.2);
+      }
+
+      .benefit-title {
+        font-size: 1.4rem;
+        font-weight: 500;
+        margin-bottom: 1rem;
+        color: #2c3828;
+      }
+
+      .benefit-description {
+        color: #6b7759;
+        line-height: 1.8;
+        font-size: 0.95rem;
+      }
+
+      /* Products Section */
+      .products-section {
+        padding: 8rem 0;
+        background: linear-gradient(180deg, #f5f3f0 0%, #fdfcfa 100%);
+      }
+
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 3rem;
+        margin-top: 4rem;
+      }
+
+      .product-card {
+        background: white;
+        border-radius: 25px;
+        overflow: hidden;
+        transition: all 0.4s ease;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 50px rgba(122, 143, 95, 0.2);
+      }
+
+      .product-image {
+        width: 100%;
+        height: 350px;
+        background: linear-gradient(135deg, #e8eee0 0%, #dae1cb 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 7rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .product-image::before {
+        content: "";
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+        border-radius: 50%;
+        animation: gentleFloat 4s ease-in-out infinite;
+      }
+
+      .product-info {
+        padding: 2.5rem;
+      }
+
+      .product-badge {
+        display: inline-block;
+        padding: 0.4rem 1rem;
+        background: linear-gradient(135deg, #dae1cb 0%, #c8d4b5 100%);
+        color: #5a6b47;
+        border-radius: 50px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        margin-bottom: 1.5rem;
+      }
+
+      .product-name {
+        font-size: 1.8rem;
+        font-weight: 500;
+        color: #2c3828;
+        margin-bottom: 1rem;
+      }
+
+      .product-description {
+        color: #6b7759;
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+      }
+
+      .product-price {
+        font-size: 2.2rem;
+        font-weight: 600;
+        color: #5a6b47;
+        margin-bottom: 1.5rem;
+      }
+
+      .product-features {
+        list-style: none;
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid #ebe8e3;
+      }
+
+      .product-features li {
+        padding: 0.6rem 0;
+        color: #6b7759;
+        font-size: 0.9rem;
+      }
+
+      .product-features li::before {
+        content: "✓";
+        color: #7a8f5f;
+        font-weight: bold;
+        margin-right: 0.75rem;
+      }
+
+      /* Newsletter Section */
+      .newsletter {
+        padding: 6rem 0;
+        background: linear-gradient(135deg, #7a8f5f 0%, #6b7e52 100%);
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .newsletter::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        border-radius: 50%;
+      }
+
+      .newsletter-content {
+        max-width: 700px;
+        margin: 0 auto;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .newsletter h2 {
+        font-size: 2.5rem;
+        font-weight: 400;
+        margin-bottom: 1rem;
+        color: white;
+      }
+
+      .newsletter p {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 2.5rem;
+        line-height: 1.8;
+      }
+
+      .newsletter-form {
+        display: flex;
+        gap: 1rem;
+        max-width: 550px;
+        margin: 0 auto;
+        flex-wrap: wrap;
+      }
+
+      .newsletter-input {
+        flex: 1;
+        min-width: 280px;
+        padding: 1.2rem 1.8rem;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        color: white;
+        font-family: "Inter", sans-serif;
+        font-size: 1rem;
+        outline: none;
+        transition: all 0.3s ease;
+      }
+
+      .newsletter-input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .newsletter-input:focus {
+        border-color: rgba(255, 255, 255, 0.6);
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .newsletter-btn {
+        padding: 1.2rem 2.8rem;
+        background: white;
+        color: #5a6b47;
+        border: none;
+        border-radius: 50px;
+        font-family: "Inter", sans-serif;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .newsletter-btn:hover {
+        background: #fdfcfa;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Footer */
+      .footer {
+        padding: 3rem 0;
+        background: #f5f3f0;
+        text-align: center;
+        color: #8b9374;
+        font-size: 0.9rem;
+        border-top: 1px solid rgba(139, 147, 116, 0.15);
+      }
+
+      .footer p {
+        margin: 0.5rem 0;
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .hero {
+          min-height: 80vh;
+        }
+
+        .nav-links {
+          gap: 1.5rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 0 1rem;
+        }
+
+        .nav-container {
+          padding: 0 1rem;
+        }
+
+        .logo {
+          font-size: 1.3rem;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .moon {
+          width: 80px;
+          height: 80px;
+          top: 10%;
+          right: 10%;
+        }
+
+        .benefits-grid,
+        .products-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .newsletter-form {
+          flex-direction: column;
+        }
+
+        .newsletter-input {
+          min-width: 100%;
+        }
+
+        .hero-title {
+          font-size: 2.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="nav">
+      <div class="nav-container">
+        <div class="logo">Luna Pura</div>
+        <ul class="nav-links">
+          <li><a href="#products">Products</a></li>
+          <li><a href="#benefits">Benefits</a></li>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#retailers">Retailers</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Hero Section - Mt Hood Night Photo -->
+      <section class="hero">
+        <!-- Overlay for text readability -->
+        <div class="hero-overlay"></div>
+        
+        <div class="container hero-content-wrapper">
+          <div class="hero-content">
+            <span class="hero-badge">Harvested with intention from the Oregon Mountains</span>
+            <h1 class="hero-title">
+              Gathered Under <strong>Moonlit Skies</strong> at Mt Hood
+            </h1>
+            <p class="hero-subtitle">
+              Our collectors journey to pristine mountain rivers each full moon, hand-gathering pure spring water infused with lunar energy. Each bottle carries the essence of Oregon's sacred peaks and crystalline waters.
+            </p>
+            <div class="hero-cta">
+              <button class="btn-primary" onclick="scrollToProducts()">Explore Collection</button>
+              <button class="btn-secondary" onclick="scrollToStory()">Our Ritual</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Story Section -->
+      <section class="story-section" id="story">
+        <div class="container">
+          <div class="story-content">
+            <span class="section-badge">The Ritual</span>
+            <h2 class="section-title">Ancient Practice, Pure Results</h2>
+            <p class="section-description">
+              Under the glow of the full moon, our dedicated collectors make a sacred pilgrimage to the pristine rivers flowing from Mt Hood. Using traditional copper vessels, they gather water at the peak lunar hour, when the moon's gravitational pull is strongest and the water's molecular structure is most receptive to energetic charging.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Retailers Section -->
+      <section class="retailers" id="retailers">
+        <div class="container">
+          <p class="retailers-text">Available at Premium Wellness Retailers</p>
+          <div class="retailers-logos">
+            <div class="retailer-logo">Erewhon</div>
+            <div class="retailer-logo">Whole Foods</div>
+            <div class="retailer-logo">Sprouts</div>
+            <div class="retailer-logo">Natural Grocers</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Benefits Section -->
+      <section class="benefits-section" id="benefits">
+        <div class="container">
+          <div class="story-content">
+            <span class="section-badge">Holistic Wellness</span>
+            <h2 class="section-title">Lunar-Enhanced Hydration</h2>
+            <p class="section-description">
+              Moon water's unique properties support your body's natural rhythms and cellular health.
+            </p>
+          </div>
+
+          <div class="benefits-grid">
+            <div class="benefit-card">
+              <div class="benefit-icon">🌊</div>
+              <h3 class="benefit-title">Enhanced Absorption</h3>
+              <p class="benefit-description">
+                Lunar charging restructures water molecules for optimal cellular hydration and nutrient delivery.
+              </p>
+            </div>
+
+            <div class="benefit-card">
+              <div class="benefit-icon">🌿</div>
+              <h3 class="benefit-title">Natural Detox</h3>
+              <p class="benefit-description">
+                Supports your body's natural cleansing processes with pure, energetically-charged spring water.
+              </p>
+            </div>
+
+            <div class="benefit-card">
+              <div class="benefit-icon">✨</div>
+              <h3 class="benefit-title">Circadian Balance</h3>
+              <p class="benefit-description">
+                Aligns with your body's natural rhythms, promoting better sleep and metabolic function.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products Section -->
+      <section class="products-section" id="products">
+        <div class="container">
+          <div class="story-content">
+            <span class="section-badge">Pure Collection</span>
+            <h2 class="section-title">Moon Water Selection</h2>
+            <p class="section-description">
+              Each bottle hand-collected during optimal lunar phases for maximum energetic potency.
+            </p>
+          </div>
+
+          <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+              <div class="product-image">🌑</div>
+              <div class="product-info">
+                <span class="product-badge">New Moon</span>
+                <h3 class="product-name">New Beginnings</h3>
+                <p class="product-description">
+                  Collected during the new moon for fresh starts and intention-setting. Perfect for morning rituals and mindful hydration.
+                </p>
+                <div class="product-price">$18</div>
+                <ul class="product-features">
+                  <li>750ml Mt Hood spring water</li>
+                  <li>Hand-collected at new moon</li>
+                  <li>Glass bottle with cork seal</li>
+                  <li>Naturally alkaline pH 8.2</li>
+                  <li>Organic certification</li>
+                </ul>
+                <button class="btn-primary" style="width: 100%;">Add to Cart</button>
+              </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+              <div class="product-image">🌕</div>
+              <div class="product-info">
+                <span class="product-badge">Full Moon</span>
+                <h3 class="product-name">Peak Vitality</h3>
+                <p class="product-description">
+                  Gathered at the height of the full moon for maximum energy and vitality. Ideal for movement, creativity, and celebration.
+                </p>
+                <div class="product-price">$22</div>
+                <ul class="product-features">
+                  <li>750ml Mt Hood spring water</li>
+                  <li>Peak full moon collection</li>
+                  <li>Enhanced mineral content</li>
+                  <li>Alkaline pH 8.5</li>
+                  <li>Premium glass packaging</li>
+                </ul>
+                <button class="btn-primary" style="width: 100%;">Add to Cart</button>
+              </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+              <div class="product-image">🌓</div>
+              <div class="product-info">
+                <span class="product-badge">Lunar Cycle</span>
+                <h3 class="product-name">Complete Journey</h3>
+                <p class="product-description">
+                  A full month's supply featuring water from all lunar phases. Experience the complete cycle of lunar energy.
+                </p>
+                <div class="product-price">$68</div>
+                <ul class="product-features">
+                  <li>12 bottles (750ml each)</li>
+                  <li>All lunar phases included</li>
+                  <li>Monthly subscription available</li>
+                  <li>Complimentary ritual guide</li>
+                  <li>Free shipping</li>
+                </ul>
+                <button class="btn-primary" style="width: 100%;">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Newsletter Section -->
+      <section class="newsletter">
+        <div class="newsletter-content">
+          <h2>Join Our Lunar Community</h2>
+          <p>
+            Receive moon phase calendars, wellness tips, and exclusive access to limited collection releases. Plus, enjoy 15% off your first order.
+          </p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input
+              type="email"
+              class="newsletter-input"
+              placeholder="Enter your email"
+              required
+              id="emailInput"
+            />
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="container">
+          <p>🌙 Luna Pura - Hand-collected moon water from the rivers of Mt Hood</p>
+          <p>Organic • Sustainable • Energetically Charged</p>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      // Smooth scrolling
+      function scrollToProducts() {
+        document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      function scrollToStory() {
+        document.getElementById('story').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      // Newsletter form
+      document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = document.getElementById('emailInput').value;
+        alert('🌙 Welcome to the Lunar Community! Check your email for your 15% discount code.');
+        document.getElementById('emailInput').value = '';
+      });
+
+      // Add to cart buttons
+      document.querySelectorAll('.btn-primary').forEach(button => {
+        if (button.textContent === 'Add to Cart') {
+          button.addEventListener('click', function() {
+            const productCard = this.closest('.product-card');
+            const productName = productCard.querySelector('.product-name').textContent;
+            const productPrice = productCard.querySelector('.product-price').textContent;
+            alert(`${productName} (${productPrice}) added to your cart!\n\nThis is a demo. In a live store, this would connect to your checkout.`);
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

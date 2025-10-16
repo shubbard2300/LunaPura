@@ -1,0 +1,344 @@
+.intentions-intro {
+    max-width: 800px;
+    margin: 0 auto 4rem;
+    text-align: center;
+    font-size: 1.15rem;
+    color: #6b7759;
+    line-height: 1.9;
+  }
+
+  .intention-cards {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .card-wrapper {
+    position: relative;
+    height: 400px;
+    margin-bottom: 3rem;
+  }
+
+  .intention-card {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 600px;
+    background: white;
+    padding: 4rem 3rem;
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+  }
+
+  .intention-card.active {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+    pointer-events: auto;
+    z-index: 10;
+  }
+
+  .intention-card.completed {
+    opacity: 0.3;
+    transform: translateX(-50%) translateY(-20px) scale(0.95);
+  }
+
+  .card-number {
+    position: absolute;
+    top: -25px;
+    left: 3rem;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #7a8f5f 0%, #6b7e52 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white;
+    box-shadow: 0 5px 20px rgba(122, 143, 95, 0.4);
+  }
+
+  .card-title {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: #2c3828;
+  }
+
+  .card-description {
+    font-size: 1.2rem;
+    color: #6b7759;
+    line-height: 1.8;
+  }
+
+  .card-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .card-nav-btn {
+    padding: 0.8rem 2rem;
+    background: white;
+    border: 2px solid #dae1cb;
+    border-radius: 50px;
+    font-family: "Inter", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #5a6b47;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .card-nav-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #7a8f5f 0%, #6b7e52 100%);
+    color: white;
+    border-color: #7a8f5f;
+    transform: translateY(-2px);
+  }
+
+  .card-nav-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  .card-dots {
+    display: flex;
+    gap: 0.8rem;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #dae1cb;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .dot.active {
+    background: linear-gradient(135deg, #7a8f5f 0%, #6b7e52 100%);
+    transform: scale(1.3);
+  }
+
+  .intentions-footer {
+    text-align: center;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: #5a6b47;
+  }
+
+  .intention-cards.completed {
+    animation: glowPulse 1s ease;
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.1) drop-shadow(0 0 20px rgba(218, 225, 203, 0.6)); }
+  }
+
+  /* Lunar Cycle Section */
+  .cycle-intro {
+    max-width: 800px;
+    margin: 0 auto 4rem;
+    text-align: center;
+    font-size: 1.2rem;
+    color: #6b7759;
+  }
+
+  .lunar-timeline {
+    position: relative;
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: 4rem 0;
+    scroll-snap-type: x mandatory;
+  }
+
+  .timeline-line {
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    right: 5%;
+    height: 2px;
+    background: linear-gradient(90deg, 
+      transparent 0%,
+      #dae1cb 10%,
+      #c8d4b5 50%,
+      #dae1cb 90%,
+      transparent 100%
+    );
+    z-index: 0;
+  }
+
+  .timeline-phase {
+    flex: 0 0 200px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    scroll-snap-align: center;
+    opacity: 0;
+    animation: fadeInScale 0.6s ease forwards;
+    animation-delay: calc(var(--phase-index, 0) * 0.1s);
+  }
+
+  @keyframes fadeInScale {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .phase-icon-large {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.1));
+  }
+
+  .phase-title {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: #2c3828;
+  }
+
+  .phase-desc {
+    font-size: 0.95rem;
+    color: #6b7759;
+    line-height: 1.6;
+  }
+
+  .cycle-footer {
+    max-width: 800px;
+    margin: 4rem auto 0;
+    text-align: center;
+    font-size: 1.15rem;
+    color: #6b7759;
+    line-height: 1.9;
+  }
+
+  /* Footer CTA */
+  .footer-cta {
+    padding: 8rem 0;
+    text-align: center;
+    background: linear-gradient(135deg, #7a8f5f 0%, #6b7e52 100%);
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .footer-cta::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: sweep-beam 30s linear infinite;
+  }
+
+  @keyframes sweep-beam {
+    0% { transform: translateX(0) rotate(0deg); }
+    100% { transform: translateX(-100%) rotate(360deg); }
+  }
+
+  .footer-cta .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-title {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    color: white;
+  }
+
+  .cta-title strong {
+    font-weight: 600;
+  }
+
+  .cta-description {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 3rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 3rem 0;
+    background: #f5f3f0;
+    text-align: center;
+    color: #8b9374;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(139, 147, 116, 0.15);
+  }
+
+  .footer p {
+    margin: 0.5rem 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .purification-grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .purification-visual {
+      height: 400px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links {
+      display: none;
+    }
+
+    .tag {
+      display: none;
+    }
+
+    .hero-process {
+      min-height: 80vh;
+    }
+
+    .moon-orb {
+      width: 200px;
+      height: 200px;
+    }
+
+    .card-wrapper {
+      height: 500px;
+    }
+
+    .intention-card {
+      padding: 3rem 2rem;
+    }
+
+    .lunar-timeline {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .timeline-line {
+      display: none;
+    }
+  }
+</style>
