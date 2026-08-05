@@ -1,0 +1,77 @@
+{
+  ".claude/settings.json": {
+    "mtime": 1785916955.1091244,
+    "ast_hash": "dbe039a15c5c2eb60e34dccc1af0cbb5",
+    "semantic_hash": "dbe039a15c5c2eb60e34dccc1af0cbb5"
+  },
+  "package.json": {
+    "mtime": 1785916898.017121,
+    "ast_hash": "635992f3c5d624fe257937c96e3813bd",
+    "semantic_hash": "635992f3c5d624fe257937c96e3813bd"
+  },
+  "src/app.d.ts": {
+    "mtime": 1785916898.017121,
+    "ast_hash": "78b56494b3f78d7f9bacda13678f159e",
+    "semantic_hash": "78b56494b3f78d7f9bacda13678f159e"
+  },
+  "src/lib/components/CartDrawer.svelte": {
+    "mtime": 1785916898.0194538,
+    "ast_hash": "490439cb90b5e0b7faca39f53dba75a7",
+    "semantic_hash": "490439cb90b5e0b7faca39f53dba75a7"
+  },
+  "src/lib/components/ui/CTAButton.svelte": {
+    "mtime": 1785916898.0195746,
+    "ast_hash": "485f3818915c8feb67dc2721429bbd2a",
+    "semantic_hash": "485f3818915c8feb67dc2721429bbd2a"
+  },
+  "src/lib/index.ts": {
+    "mtime": 1785916898.0195746,
+    "ast_hash": "ffcb0e97b69eb555d5739e9efe961ca0",
+    "semantic_hash": "ffcb0e97b69eb555d5739e9efe961ca0"
+  },
+  "src/lib/stores/cart.js": {
+    "mtime": 1785916898.0195746,
+    "ast_hash": "d26995bce8f41644791bf9f52085c49c",
+    "semantic_hash": "d26995bce8f41644791bf9f52085c49c"
+  },
+  "src/routes/+layout.svelte": {
+    "mtime": 1785916898.0195746,
+    "ast_hash": "8d3d1e00235d1fe129632c2dc5cbef21",
+    "semantic_hash": "8d3d1e00235d1fe129632c2dc5cbef21"
+  },
+  "src/routes/+page.svelte": {
+    "mtime": 1785916898.0198917,
+    "ast_hash": "baf0ce7e5ec49f217fd4a69ffa2ae9ad",
+    "semantic_hash": "baf0ce7e5ec49f217fd4a69ffa2ae9ad"
+  },
+  "src/routes/faq/+page.svelte": {
+    "mtime": 1785916898.0198917,
+    "ast_hash": "50cfc3f73d80268d2b12145b22743be5",
+    "semantic_hash": "50cfc3f73d80268d2b12145b22743be5"
+  },
+  "src/routes/process/+page.svelte": {
+    "mtime": 1785916898.0198917,
+    "ast_hash": "b8d43845474686e4e5496c869cb26f04",
+    "semantic_hash": "b8d43845474686e4e5496c869cb26f04"
+  },
+  "svelte.config.js": {
+    "mtime": 1785916898.189121,
+    "ast_hash": "9c2d89568cc4be608b3d546ba4ccf092",
+    "semantic_hash": "9c2d89568cc4be608b3d546ba4ccf092"
+  },
+  "tsconfig.json": {
+    "mtime": 1785916898.189121,
+    "ast_hash": "73241548eb2a57a3f4904587df373b15",
+    "semantic_hash": "73241548eb2a57a3f4904587df373b15"
+  },
+  "vercel.json": {
+    "mtime": 1785916898.189121,
+    "ast_hash": "7c0e491d5e3428933336dfa041945034",
+    "semantic_hash": "7c0e491d5e3428933336dfa041945034"
+  },
+  "vite.config.ts": {
+    "mtime": 1785916898.189121,
+    "ast_hash": "c0b083df13ec8b53b799b7ca69dc4721",
+    "semantic_hash": "c0b083df13ec8b53b799b7ca69dc4721"
+  }
+}
