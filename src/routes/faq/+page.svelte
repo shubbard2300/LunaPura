@@ -1,19 +1,111 @@
 <script lang="ts">
   import CTAButton from '$lib/components/ui/CTAButton.svelte';
-  
+  import {
+    SITE_NAME,
+    DEFAULT_OG_IMAGE,
+    DEFAULT_OG_IMAGE_WIDTH,
+    DEFAULT_OG_IMAGE_HEIGHT,
+    canonicalUrl
+  } from '$lib/config/seo.js';
+
+  const PAGE_TITLE = 'Moon Water FAQ - Luna Pura | Ancient Wisdom & Modern Science';
+  const PAGE_DESCRIPTION = "Discover the ancient practice of moon water collection, its benefits, and how lunar energy influences water's molecular structure. Learn about the science and spirituality behind Luna Pura.";
+  const PAGE_URL = canonicalUrl('/faq');
+
   let openQuestion: number | null = null;
-  
+
   function toggleQuestion(index: number) {
     openQuestion = openQuestion === index ? null : index;
   }
+
+  // Condensed, plain-text answers for FAQPage structured data — paraphrased
+  // from the visible accordion copy below so the two stay in sync.
+  const faqEntries = [
+    {
+      question: 'What is Moon Water?',
+      answer: 'Moon water is a traditional practice of leaving water under the light of the full moon so it can be energetically charged. Luna Pura hand-collects pristine spring water from Mt Hood\'s rivers during the peak lunar hour.'
+    },
+    {
+      question: "How Does the Moon's Energy Work?",
+      answer: "The moon's gravitational pull drives ocean tides and is said to similarly influence the body's internal waters, including circulation and hydration. Moon water traditions draw on this connection between lunar cycles and water."
+    },
+    {
+      question: 'Why is Water the Perfect Medium for Lunar Energy?',
+      answer: "Water is considered a universal medium that can be energetically charged and restructured overnight under moonlight. Luna Pura sources its water from pristine, naturally alkaline Mt Hood spring sources."
+    },
+    {
+      question: 'When Should Moon Water Be Prepared?',
+      answer: 'Moon water is traditionally prepared during the full moon phase, when lunar energy is considered strongest. Luna Pura tracks lunar calendars so each bottle is collected during the peak lunar hour of the appropriate phase.'
+    },
+    {
+      question: 'How Do You Make Moon Water at Home?',
+      answer: 'Fill a glass vessel with pure spring or filtered water, set an intention, and leave it under the full moon overnight, then strain and enjoy in the morning. Luna Pura offers professionally prepared moon water for those who prefer convenience.'
+    },
+    {
+      question: 'What Are the Benefits of Moon Water?',
+      answer: 'Moon water is associated with manifestation, emotional healing, energetic cleansing, heightened intuition, and optimal hydration from its restructured water molecules.'
+    },
+    {
+      question: 'How Can I Use Moon Water Creatively?',
+      answer: 'Moon water can be consumed directly, added to ritual baths, used as a base for flower or gem essences, misted as a facial spray, used in space clearing, or used to water plants.'
+    },
+    {
+      question: 'What Makes Luna Pura Different?',
+      answer: "Luna Pura hand-collects water from pristine Mt Hood glacial springs during peak lunar hours using traditional copper vessels, with naturally alkaline pH 8.2-8.5 and sustainable harvesting practices."
+    }
+  ];
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqEntries.map((entry) => ({
+      '@type': 'Question',
+      name: entry.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: entry.answer
+      }
+    }))
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: canonicalUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'FAQ', item: PAGE_URL }
+    ]
+  };
 </script>
 
 <svelte:head>
-  <title>Moon Water FAQ - Luna Pura | Ancient Wisdom & Modern Science</title>
-  <meta name="description" content="Discover the ancient practice of moon water collection, its benefits, and how lunar energy influences water's molecular structure. Learn about the science and spirituality behind Luna Pura." />
+  <title>{PAGE_TITLE}</title>
+  <meta name="description" content={PAGE_DESCRIPTION} />
+  <link rel="canonical" href={PAGE_URL} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE_NAME} />
+  <meta property="og:title" content={PAGE_TITLE} />
+  <meta property="og:description" content={PAGE_DESCRIPTION} />
+  <meta property="og:url" content={PAGE_URL} />
+  <meta property="og:image" content={DEFAULT_OG_IMAGE} />
+  <meta property="og:image:width" content={String(DEFAULT_OG_IMAGE_WIDTH)} />
+  <meta property="og:image:height" content={String(DEFAULT_OG_IMAGE_HEIGHT)} />
+  <meta property="og:image:alt" content="Mason jars of Luna Pura moon water hanging under a full moon over Mt Hood, Oregon" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={PAGE_TITLE} />
+  <meta name="twitter:description" content={PAGE_DESCRIPTION} />
+  <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
+
+  <!-- JSON-LD -->
+  {@html `<script type="application/ld+json">${JSON.stringify(faqSchema)}</script>`}
+  {@html `<script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>`}
 </svelte:head>
 
 <!-- Navigation -->

@@ -2,35 +2,89 @@
   import CartDrawer from '$lib/components/CartDrawer.svelte';
   import CTAButton from '$lib/components/ui/CTAButton.svelte';
   import { cart } from '$lib/stores/cart.js';
-  
+  import {
+    SITE_URL,
+    SITE_NAME,
+    DEFAULT_OG_IMAGE,
+    DEFAULT_OG_IMAGE_WIDTH,
+    DEFAULT_OG_IMAGE_HEIGHT,
+    LOGO_URL,
+    canonicalUrl
+  } from '$lib/config/seo.js';
+
+  const PAGE_TITLE = 'Luna Pura - Organic Moon Water | Collected Under Mt Hood Skies';
+  const PAGE_DESCRIPTION = 'Organic moon water hand-collected from pristine Oregon rivers under the full moon at Mt Hood. Available at Erewhon and premium natural retailers.';
+  const PAGE_URL = canonicalUrl('/');
+
   let cartOpen = false;
   $: cartItems = $cart;
   $: cartItemCount = cart.getItemCount(cartItems);
-  
+
   const products = [
     {
       id: 'new-moon',
       name: 'New Beginnings',
       phase: 'New Moon',
       price: '$18',
-      image: '/img/ourCars/newMoon.png'
+      image: '/img/ourCars/newMoon.png',
+      description: 'Hand-collected during the new moon for fresh starts and intention-setting. 750ml Mt Hood spring water, naturally alkaline pH 8.2.'
     },
     {
       id: 'full-moon',
       name: 'Peak Vitality',
       phase: 'Full Moon',
       price: '$22',
-      image: '/img/ourCars/peakVitality.png'
+      image: '/img/ourCars/peakVitality.png',
+      description: 'Gathered at the height of the full moon with enhanced mineral content. 750ml Mt Hood spring water, alkaline pH 8.5.'
     },
     {
       id: 'lunar-cycle',
       name: 'Complete Journey',
       phase: 'Lunar Cycle',
       price: '$68',
-      image: '/img/ourCars/CompleteJourny.png'
+      image: '/img/ourCars/CompleteJourny.png',
+      description: "A full month's supply featuring water hand-collected across all lunar phases. 12 bottles (750ml each), free shipping."
     }
   ];
-  
+
+  // Organization schema — describes the Luna Pura brand for search engines.
+  const organizationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: LOGO_URL,
+    description: 'Luna Pura hand-collects organic moon water from pristine mountain springs near Mt Hood, Oregon, gathered under the full moon and bottled with intention.'
+  };
+
+  // Product list schema — mirrors the `products` array above so it can't drift out of sync.
+  const productListSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: products.map((product, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'Product',
+        name: `Luna Pura ${product.name}`,
+        description: product.description,
+        image: `${SITE_URL}${product.image}`,
+        url: `${PAGE_URL}#products`,
+        brand: {
+          '@type': 'Brand',
+          name: SITE_NAME
+        },
+        offers: {
+          '@type': 'Offer',
+          price: product.price.replace('$', ''),
+          priceCurrency: 'USD',
+          availability: 'https://schema.org/InStock',
+          url: `${PAGE_URL}#products`
+        }
+      }
+    }))
+  };
+
   function scrollToProducts() {
     document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
   }
@@ -57,12 +111,34 @@
 </script>
 
 <svelte:head>
-  <title>Luna Pura - Organic Moon Water | Collected Under Mt Hood Skies</title>
-  <meta name="description" content="Organic moon water hand-collected from pristine Oregon rivers under the full moon at Mt Hood. Available at Erewhon and premium natural retailers." />
+  <title>{PAGE_TITLE}</title>
+  <meta name="description" content={PAGE_DESCRIPTION} />
+  <link rel="canonical" href={PAGE_URL} />
   <link rel="icon" href="🌙" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE_NAME} />
+  <meta property="og:title" content={PAGE_TITLE} />
+  <meta property="og:description" content={PAGE_DESCRIPTION} />
+  <meta property="og:url" content={PAGE_URL} />
+  <meta property="og:image" content={DEFAULT_OG_IMAGE} />
+  <meta property="og:image:width" content={String(DEFAULT_OG_IMAGE_WIDTH)} />
+  <meta property="og:image:height" content={String(DEFAULT_OG_IMAGE_HEIGHT)} />
+  <meta property="og:image:alt" content="Mason jars of Luna Pura moon water hanging under a full moon over Mt Hood, Oregon" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={PAGE_TITLE} />
+  <meta name="twitter:description" content={PAGE_DESCRIPTION} />
+  <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
+
+  <!-- JSON-LD -->
+  {@html `<script type="application/ld+json">${JSON.stringify(organizationSchema)}</script>`}
+  {@html `<script type="application/ld+json">${JSON.stringify(productListSchema)}</script>`}
 </svelte:head>
 
 <!-- Cart Drawer -->
@@ -418,7 +494,7 @@
         {#each products as product}
           <div class="product-card">
             <div class="product-image">
-              <img src={product.image} alt={product.name} />
+              <img src={product.image} alt="Luna Pura {product.name} moon water bottle, collected during the {product.phase}" />
             </div>
             <div class="product-info">
               <span class="product-badge">{product.phase}</span>
