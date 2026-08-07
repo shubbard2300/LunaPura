@@ -1,3 +1,7 @@
 # allow crawling everything by default
 User-agent: *
 Disallow:
+
+# TODO: SITE_URL below is a placeholder — update once the production domain
+# is confirmed (see src/lib/config/seo.js) and keep it in sync with this file.
+Sitemap: https://REPLACE_WITH_PRODUCTION_DOMAIN.com/sitemap.xml

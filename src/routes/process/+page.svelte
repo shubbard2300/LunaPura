@@ -1,7 +1,27 @@
 <script>
   import { onMount } from 'svelte';
   import CTAButton from '$lib/components/ui/CTAButton.svelte';
-  
+  import {
+    SITE_NAME,
+    DEFAULT_OG_IMAGE,
+    DEFAULT_OG_IMAGE_WIDTH,
+    DEFAULT_OG_IMAGE_HEIGHT,
+    canonicalUrl
+  } from '$lib/config/seo.js';
+
+  const PAGE_TITLE = 'Luna Pura – How We Harvest Moon Water | Hand-Collected Under Full Moon';
+  const PAGE_DESCRIPTION = 'Explore how Luna Pura moon water is hand-collected beneath the full moon and infused with pure intention in the Oregon Mountains.';
+  const PAGE_URL = canonicalUrl('/process');
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: canonicalUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'Process', item: PAGE_URL }
+    ]
+  };
+
   let scrollY = 0;
   let activePhase = 'new';
   let currentIntentionCard = 0;
@@ -59,11 +79,32 @@
 </script>
 
 <svelte:head>
-  <title>Luna Pura – How We Harvest Moon Water | Hand-Collected Under Full Moon</title>
-  <meta name="description" content="Explore how Luna Pura moon water is hand-collected beneath the full moon and infused with pure intention in the Oregon Mountains." />
+  <title>{PAGE_TITLE}</title>
+  <meta name="description" content={PAGE_DESCRIPTION} />
+  <link rel="canonical" href={PAGE_URL} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE_NAME} />
+  <meta property="og:title" content={PAGE_TITLE} />
+  <meta property="og:description" content={PAGE_DESCRIPTION} />
+  <meta property="og:url" content={PAGE_URL} />
+  <meta property="og:image" content={DEFAULT_OG_IMAGE} />
+  <meta property="og:image:width" content={String(DEFAULT_OG_IMAGE_WIDTH)} />
+  <meta property="og:image:height" content={String(DEFAULT_OG_IMAGE_HEIGHT)} />
+  <meta property="og:image:alt" content="Mason jars of Luna Pura moon water hanging under a full moon over Mt Hood, Oregon" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={PAGE_TITLE} />
+  <meta name="twitter:description" content={PAGE_DESCRIPTION} />
+  <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
+
+  <!-- JSON-LD -->
+  {@html `<script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>`}
 </svelte:head>
 
 <!-- Navigation -->
